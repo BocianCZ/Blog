@@ -107,6 +107,7 @@
                     {!! $errors->first("order", '<span class="help-block">:message</span>') !!}
                 </div>
                 @mediaSingle('thumbnail', $post)
+                @mediaSingle('social', $post)
             </div>
         </div>
     </div>

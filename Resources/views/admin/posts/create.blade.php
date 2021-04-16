@@ -89,6 +89,7 @@
                     {!! $errors->first("post_date", '<span class="help-block">:message</span>') !!}
                 </div>
                 @mediaSingle('thumbnail')
+                @mediaSingle('social')
             </div>
         </div>
     </div>
