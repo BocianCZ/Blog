@@ -1,6 +1,8 @@
 <?php namespace Modules\Blog\Repositories\Eloquent;
 
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Collection;
 use Modules\Blog\Entities\Post;
 use Modules\Blog\Entities\Status;
 use Modules\Blog\Events\PostWasCreated;
@@ -56,7 +58,7 @@ class EloquentPostRepository extends EloquentBaseRepository implements PostRepos
     {
         $post->update($data);
 
-        $post->tags()->sync(array_get($data, 'tags', []));
+        $post->tags()->sync(Arr::get($data, 'tags', []));
 
         event(new PostWasUpdated($post->id, $data));
         event(new EntityWasCreatedOrUpdated($post, $data));
@@ -73,7 +75,7 @@ class EloquentPostRepository extends EloquentBaseRepository implements PostRepos
     {
         $post = $this->model->create($data);
 
-        $post->tags()->sync(array_get($data, 'tags', []));
+        $post->tags()->sync(Arr::get($data, 'tags', []));
 
         event(new PostWasCreated($post, $data));
         event(new EntityWasCreatedOrUpdated($post, $data));
