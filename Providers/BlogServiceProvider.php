@@ -5,9 +5,6 @@ use Modules\Blog\Entities\Category;
 use Modules\Blog\Entities\Post;
 use Modules\Blog\Entities\Tag;
 use Modules\Blog\Events\Handlers\RegisterBlogSidebar;
-use Modules\Blog\Repositories\Cache\CacheCategoryDecorator;
-use Modules\Blog\Repositories\Cache\CachePostDecorator;
-use Modules\Blog\Repositories\Cache\CacheTagDecorator;
 use Modules\Blog\Repositories\CategoryRepository;
 use Modules\Blog\Repositories\Eloquent\EloquentCategoryRepository;
 use Modules\Blog\Repositories\Eloquent\EloquentPostRepository;
@@ -21,6 +18,7 @@ use Modules\Core\Traits\CanPublishConfiguration;
 class BlogServiceProvider extends ServiceProvider
 {
     use CanPublishConfiguration, CanGetSidebarClassForModule;
+
     /**
      * Indicates if loading of the provider is deferred.
      *
@@ -64,36 +62,15 @@ class BlogServiceProvider extends ServiceProvider
     private function registerBindings()
     {
         $this->app->bind(PostRepository::class, function () {
-                $repository = new EloquentPostRepository(new Post());
-
-                if (config('app.cache') === false) {
-                    return $repository;
-                }
-
-                return new CachePostDecorator($repository);
-            }
-        );
+            return new EloquentPostRepository(new Post());
+        });
 
         $this->app->bind(CategoryRepository::class, function () {
-                $repository = new EloquentCategoryRepository(new Category());
-
-                if (config('app.cache') === false) {
-                    return $repository;
-                }
-
-                return new CacheCategoryDecorator($repository);
-            }
-        );
+            return new EloquentCategoryRepository(new Category());
+        });
 
         $this->app->bind(TagRepository::class, function () {
-                $repository = new EloquentTagRepository(new Tag());
-
-                if (config('app.cache') === false) {
-                    return $repository;
-                }
-
-                return new CacheTagDecorator($repository);
-            }
-        );
+            return new EloquentTagRepository(new Tag());
+        });
     }
 }

@@ -1,11 +1,11 @@
 <?php namespace Modules\Blog\Entities;
 
-use Dimsav\Translatable\Translatable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Laracasts\Presenter\PresentableTrait;
 use Modules\Blog\Presenters\PostPresenter;
 use Modules\Bocian\Support\MediaHelper;
+use Modules\Core\Internationalisation\Translatable;
 use Modules\Media\Support\Traits\MediaRelation;
 
 /**
