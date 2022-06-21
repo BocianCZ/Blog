@@ -14,7 +14,7 @@ class AddDescriptionCategories extends Migration
     public function up()
     {
         Schema::table('blog__category_translations', function (Blueprint $table) {
-            $table->text('description')->default('')->nullable();
+            $table->text('description')->nullable();
         });
     }
 
