@@ -57,7 +57,8 @@
                                     </a>
                                 </td>
                                 <td>
-                                    {{ $post->category->name }}
+
+                                    {{ $post->category ? $post->category->name : '' }}
                                     @if ($post->order > 0)
                                         ({{ $post->order }})
                                     @endif
