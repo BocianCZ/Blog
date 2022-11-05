@@ -10,7 +10,7 @@
         "Modules\\Blog\\Providers\\BlogServiceProvider",
         "Modules\\Blog\\Providers\\RouteServiceProvider"
     ],
-    "widgets": [
+    "widgetsX": [
         "Modules\\Blog\\Widgets\\PostsWidget",
         "Modules\\Blog\\Widgets\\CategoriesWidget",
         "Modules\\Blog\\Widgets\\LatestPostsWidget"
