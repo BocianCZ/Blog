@@ -94,7 +94,7 @@ class EloquentPostRepository extends EloquentBaseRepository implements PostRepos
     /**
      * Return all resources in the given language
      *
-     * @param  string                                   $lang
+     * @param  string $lang
      * @return \Illuminate\Database\Eloquent\Collection
      */
     public function allTranslatedIn($lang)
@@ -106,6 +106,22 @@ class EloquentPostRepository extends EloquentBaseRepository implements PostRepos
             ->with('translations')
             ->with('tags')
             ->with('tags.translations')
+            ->whereStatus(Status::PUBLISHED)
+            ->where('locale', '=', $lang)
+            ->orderBy('post_date', 'DESC')
+            ->get();
+    }
+
+    public function allTranslatedInByCategory(int $categoryId, string $lang): Collection
+    {
+        return $this->model->whereHas('translations', function (Builder $q) use ($lang) {
+            $q->where('locale', "$lang");
+            $q->where('title', '!=', '');
+        })
+            ->with('translations')
+            ->with('tags')
+            ->with('tags.translations')
+            ->where('category_id', '=', $categoryId)
             ->whereStatus(Status::PUBLISHED)
             ->where('locale', '=', $lang)
             ->orderBy('post_date', 'DESC')
