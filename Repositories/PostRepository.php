@@ -33,4 +33,17 @@ interface PostRepository extends BaseRepository
     public function allInLanguages($locales);
 
     public function copy(Post $post);
+
+    /**
+     * @param $lang
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function allTranslatedIn($lang);
+
+    /**
+     * @param int $categoryId
+     * @param string $lang
+     * @return \Illuminate\Database\Eloquent\Collection
+     */
+    public function allTranslatedInByCategory(int $categoryId, string $lang);
 }
