@@ -1,6 +1,7 @@
 <?php namespace Modules\Blog\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Modules\Core\Internationalisation\Translatable;
 
 /**
@@ -20,5 +21,10 @@ class Category extends Model
     public function posts()
     {
         return $this->hasMany(Post::class);
+    }
+
+    public function activePosts(): HasMany
+    {
+        return $this->posts()->where('status', '=', Status::PUBLISHED);
     }
 }
