@@ -144,7 +144,7 @@ class EloquentPostRepository extends EloquentBaseRepository implements PostRepos
      * @param string $locale
      * @return Collection
      */
-    public function latestInLanguage($amount = 5, $locale)
+    public function latestInLanguage($amount, $locale)
     {
         return  $this->model->whereStatus(Status::PUBLISHED)
             ->where('locale', '=', $locale)

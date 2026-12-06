@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Str;
 use Modules\Blog\Repositories\TagRepository;
 use Modules\Bocian\Support\EloquentRepositoryHelper;
 use Modules\Core\Repositories\Eloquent\EloquentBaseRepository;
@@ -46,12 +47,12 @@ class EloquentTagRepository extends EloquentBaseRepository implements TagReposit
      * @param  array  $name
      * @return mixed
      */
-    public function createForLanguage($lang = 'en', $name)
+    public function createForLanguage($lang, $name)
     {
         $data = [
             $lang => [
                 'name' => $name,
-                'slug' => str_slug($name)
+                'slug' => Str::slug($name)
             ],
         ];
 
